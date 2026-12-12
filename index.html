@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bookkeeper Club — Practical Tools, Templates & Systems for Bookkeepers</title>
+  <meta name="description" content="Plug-and-play spreadsheets, QBO time-saving bookmarklets, client contracts, and practical systems built by a working bookkeeper." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --accent-soft: #f0fdfa;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .brand span { color: var(--accent); }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      margin-left: 20px;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .hero {
+      padding: 64px 0 52px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid #99f6e4;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      max-width: 760px;
+      margin: 0 auto 18px;
+    }
+    .hero p {
+      font-size: 1.125rem;
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto 30px;
+    }
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 13px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: background 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: #f1f5f9; }
+    section { padding: 48px 0; }
+    .section-title {
+      font-size: 1.65rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .section-sub {
+      color: var(--muted);
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 36px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .membership-box {
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      border-radius: 16px;
+      padding: 36px 28px;
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .membership-box ul {
+      list-style: none;
+      text-align: left;
+      max-width: 440px;
+      margin: 22px auto 28px;
+    }
+    .membership-box li {
+      padding: 7px 0;
+      color: var(--ink);
+    }
+    .membership-box li::before {
+      content: "✓ ";
+      color: var(--accent);
+      font-weight: 800;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 32px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="brand">Bookkeeper<span>Club</span></a>
+      <nav class="nav-links">
+        <a href="#tools">Tools &amp; Templates</a>
+        <a href="#membership">Membership</a>
+        <a href="#join">Get Updates</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="badge">Built for Independent Bookkeepers</span>
+        <h1>Save Hours Every Month With Real-World Bookkeeping Systems</h1>
+        <p>Plug-and-play spreadsheets, one-click Chrome bookmarklets, client agreements, and step-by-step workflows tested in an active bookkeeping practice.</p>
+        <div class="cta-row">
+          <a href="#membership" class="btn btn-primary">Explore the Club</a>
+          <a href="#tools" class="btn btn-secondary">Browse Individual Tools</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools">
+      <div class="container">
+        <h2 class="section-title">What’s Inside the Toolkit</h2>
+        <p class="section-sub">Buy individual resources a la carte or unlock the entire library inside the Bookkeeper Club.</p>
+        <div class="grid">
+          <div class="card">
+            <span class="tag">Automation</span>
+            <h3>Chrome Bookmarklets</h3>
+            <p>One-click browser tools to extract payout tables, clean up exports, and speed up repetitive monthly reconciliations.</p>
+          </div>
+          <div class="card">
+            <span class="tag">Spreadsheets</span>
+            <h3>Google Sheets Templates</h3>
+            <p>Ready-to-copy client onboarding trackers, month-end close checklists, and e-commerce clearing workbooks.</p>
+          </div>
+          <div class="card">
+            <span class="tag">Operations</span>
+            <h3>Contracts &amp; SOP Guides</h3>
+            <p>Clear engagement letter templates, pricing calculators, and AI-assisted transaction review workflows.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="membership">
+      <div class="container">
+        <div class="membership-box">
+          <span class="tag">All-Access Membership</span>
+          <h2 class="section-title">Join Bookkeeper Club</h2>
+          <p class="section-sub" style="margin-bottom: 0;">Everything you need to streamline client work and grow your practice—without bloated software subscriptions.</p>
+          <ul>
+            <li>Full access to all templates, bookmarklets, and guides</li>
+            <li>New monthly tools, scripts, and workflow drops</li>
+            <li>Client acquisition &amp; marketing playbooks</li>
+            <li>Cancel anytime with one click</li>
+          </ul>
+          <a id="join" href="#join" class="btn btn-primary">Coming Soon — Founding Member Access</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Bookkeeper Club. Built for working bookkeepers.</p>
+    </div>
+  </footer>
+</body>
+</html>
